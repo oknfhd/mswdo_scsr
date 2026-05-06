@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- for individual pages -->
+    <meta http-equiv="Content-Security-Policy" content="
+        default-src 'self';
+        script-src 'self';
+        style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net;
+        img-src 'self' data:;
+">
+    <title>Social Case Study Report</title>
+</head>
+
+<body>
+
+    <div class="d-flex justify-content-between align-items-center">
+        <h4 class="card-title  ms-4">Social Case Study Report System</h4>
+        <div class="m-3">
+            <a href="inputs.html">
+                <button type="button" class="btn btn-info insert-btn">Insert
+                    New</button>
+            </a>
+
+        </div>
+    </div>
+
+    <!-- right offcanvas -->
+    <div class="offcanvas offcanvas-end offcanvas-filter ps-2" tabindex="-1" id="offcanvasRight"
+        aria-labelledby="offcanvasRightLabel">
+        <div class="offcanvas-header">
+            <h5 id="offcanvasRightLabel">Filter</h5>
+            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="mb-2">
+            <div class="">
+                <div class="row">
+                    <label class="form-label fill mt-2">Age Range</label>
+                    <div class="d-flex">
+                        <input type="number" class="form-control me-2" name="fil_age_from" id="fil_age_from"
+                            placeholder="From" />
+                        <input type="number" class="form-control" name="fil_age_to" id="fil_age_to" placeholder="To" />
+                    </div>
+                </div>
+
+                <div class="row">
+                    <label class="form-label fill mt-2">Date Created </label>
+                    <div class="d-flex">
+                        <input type="date" class="form-control me-2" name="fil_date_from" id="fil_date_from"
+                            placeholder="From" />
+                        <input type="date" class="form-control" name="fil_date_to" id="fil_date_to" placeholder="To" />
+                    </div>
+                </div>
+
+                <div class="row">
+                    <label class="form-label fill mt-2">Sex</label>
+                    <select class="form-select" id="fil_sex">
+                        <option selected>Select</option>
+                        <option value="Female">Female</option>
+                        <option value="Male">Male</option>
+                    </select>
+                </div>
+
+                <div class="row">
+
+                    <label class="form-label fill mt-2">Civil Status</label>
+                    <select class="form-select" id="fil_cstatus">
+                        <option selected>Select</option>
+                        <option value="Single">Single</option>
+                        <option value="Married">Married</option>
+                        <option value="Widowed">Widowed</option>
+                        <option value="Legally Separated">Legally Separated</option>
+                        <option value="Divorced">Divorced</option>
+                        <option value="Annulled">Annulled</option>
+                    </select>
+                    <label class="form-label fill mt-2">Referral</label>
+                    <select class="form-select" name="fil_referral" id="fil_referral">
+                        <option selected>Select</option>
+                        <option value="AICS Fund of LGU Tublay">AICS Fund of LGU Tublay
+                        </option>
+                        <option value="DSWD-CAR and Office of Congressman-YAP">DSWD-CAR and
+                            Office of
+                            Congressman-YAP</option>
+                        <option value="Provincial Government thru the PSWDO">Provincial
+                            Government thru
+                            the PSWDO</option>
+                        <option value="LGU-Burial">LGU-Burial</option>
+                    </select>
+                    <label class="form-label fill mt-2">Assistance</label>
+                    <select class="form-select" name="fil_assistance" id="fil_assistance">
+                        <option selected>Select</option>
+                        <option value="Medical">Medical
+                        </option>
+                        <option value="Burial">Burial</option>
+                    </select>
+                </div>
+
+                <div class="row">
+                    <button class="btn btn-secondary mt-3" id="resetFilters">Reset Filters</button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0">
+        <div class="card-body px-0 border-0">
+
+            <!-- Nav tabs -->
+            <ul class="nav nav-tabs nav-tabs-custom nav-justified navtab" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link active" data-bs-toggle="tab" href="#home2" role="tab">
+                        <span class="d-none d-sm-block">Home</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-bs-toggle="tab" href="#entries" role="tab">
+                        <span class="d-none d-sm-block">Entries</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-bs-toggle="tab" href="#files" role="tab">
+                        <span class="d-none d-sm-block">Import</span>
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Tab panes -->
+            <div class="tab-content p-3 text-muted">
+
+                <div class="tab-pane active" id="home2" role="tabpanel"> <!--  active -->
+                    <div class="dashboard-cont">
+                        <div class="row">
+
+                            <!-- LEFT STATS -->
+                            <div class="col-md-4 col-xl-3 summary-border">
+
+                                <div class="p-3 h-100 statsCard">
+
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <h5>Timeline</h5>
+
+                                        <div class="d-flex">
+                                            <select id="dashboardYear" class="form-select w-auto me-2">
+                                                <option value="all">All</option>
+                                            </select>
+
+                                            <select id="dashboardMonth" class="form-select w-auto">
+                                                <option value="all">All</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div id="statsAccordion">
+
+                                        <div class="d-flex justify-content-between align-items-baseline mb-2">
+                                            <h5>Total Clients</h5>
+                                            <h1 id="totalClients">0</h1>
+                                        </div>
+
+                                        <div class="d-flex justify-content-between align-items-baseline mb-2">
+                                            <p>Gender Distribution</p>
+                                            <button class="collapse-toggle" data-bs-toggle="collapse"
+                                                data-bs-target="#genderDistribution"><span
+                                                    class="arrow">▼</span></button>
+                                        </div>
+
+                                        <div class="collapse" id="genderDistribution">
+                                            <div class="ms-3">
+                                                <div class="d-flex justify-content-between">
+                                                    <span>Male</span><span id="genderDistribution_male">0</span>
+                                                </div>
+                                                <div class="d-flex justify-content-between">
+                                                    <span>Female</span><span id="genderDistribution_female">0</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        <hr class="p-0 m-0 my-2">
+
+                                        <div class="d-flex justify-content-between align-items-baseline mb-2">
+                                            <p>Age Distribution</p>
+                                            <button class="collapse-toggle" data-bs-toggle="collapse"
+                                                data-bs-target="#ageDistribution"><span class="arrow">▼</span></button>
+                                        </div>
+
+                                        <div class="collapse" id="ageDistribution">
+                                            <div class="ms-3">
+                                                <div class="d-flex justify-content-between"><span>Youth
+                                                        (0-17)</span><span id="ageDistribution_youth">0</span></div>
+                                                <div class="d-flex justify-content-between"><span>Adult
+                                                        (18-59)</span><span id="ageDistribution_adult">0</span></div>
+                                                <div class="d-flex justify-content-between"><span>Senior
+                                                        (60+)</span><span id="ageDistribution_senior">0</span></div>
+                                            </div>
+                                        </div>
+
+                                        <hr class="p-0 m-0 my-2">
+
+                                        <div class="d-flex justify-content-between align-items-baseline mb-2">
+                                            <p>Civil Status</p>
+                                            <button class="collapse-toggle" data-bs-toggle="collapse"
+                                                data-bs-target="#civilStatusDistribution"><span
+                                                    class="arrow">▼</span></button>
+                                        </div>
+
+                                        <div class="collapse" id="civilStatusDistribution">
+                                            <div class="ms-3">
+                                                <div class="d-flex justify-content-between"><span>Single</span><span
+                                                        id="civilStatusDistribution_single">0</span></div>
+                                                <div class="d-flex justify-content-between"><span>Married</span><span
+                                                        id="civilStatusDistribution_married">0</span></div>
+                                                <div class="d-flex justify-content-between"><span>Widowed</span><span
+                                                        id="civilStatusDistribution_widowed">0</span></div>
+                                                <div class="d-flex justify-content-between"><span>Separated</span><span
+                                                        id="civilStatusDistribution_separated">0</span></div>
+                                                <div class="d-flex justify-content-between"><span>Divorced</span><span
+                                                        id="civilStatusDistribution_divorced">0</span></div>
+                                                <div class="d-flex justify-content-between"><span>Annulled</span><span
+                                                        id="civilStatusDistribution_annulled">0</span></div>
+                                            </div>
+                                        </div>
+
+                                        <hr class="p-0 m-0 my-2">
+
+                                        <div class="d-flex justify-content-between align-items-baseline mb-2">
+                                            <p>Assistance</p>
+                                            <button class="collapse-toggle" data-bs-toggle="collapse"
+                                                data-bs-target="#assistanceStat"><span class="arrow">▼</span></button>
+                                        </div>
+
+                                        <div class="collapse" id="assistanceStat">
+                                            <div class="ms-3">
+                                                <div class="d-flex justify-content-between"><span>Medical</span><span
+                                                        id="assistanceStat_medical">0</span></div>
+                                                <div class="d-flex justify-content-between"><span>Burial</span><span
+                                                        id="assistanceStat_burial">0</span></div>
+                                            </div>
+                                        </div>
+
+                                        <hr class="p-0 m-0 my-2">
+
+                                        <div class="d-flex justify-content-between align-items-baseline mb-2">
+                                            <p>Referral</p>
+                                            <button class="collapse-toggle" data-bs-toggle="collapse"
+                                                data-bs-target="#referralStat"><span class="arrow">▼</span></button>
+                                        </div>
+
+                                        <div class="collapse" id="referralStat">
+                                            <div class="ms-3">
+                                                <div class="d-flex justify-content-between"><span>AICS</span><span
+                                                        id="referralStat_aics">0</span></div>
+                                                <div class="d-flex justify-content-between"><span>DSWD</span><span
+                                                        id="referralStat_dswd">0</span></div>
+                                                <div class="d-flex justify-content-between"><span>PSWDO</span><span
+                                                        id="referralStat_pswdo">0</span></div>
+                                                <div class="d-flex justify-content-between"><span>LGU-Burial</span><span
+                                                        id="referralStat_lguburial">0</span></div>
+                                                <div class="d-flex justify-content-between"><span>Other
+                                                        Agencies</span><span id="referralStat_other">0</span></div>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-8 col-xl-9">
+                                <!-- CHARTS -->
+                                <div class="row">
+                                    <div class="col-md-6 col-xl-5">
+                                        <div class="chart-border p-1">
+                                            <h6>Gender Distribution</h6>
+                                            <canvas id="sexChart"></canvas>
+                                        </div>
+                                    </div>
+
+                                    <!-- AGE -->
+                                    <div class="col-md-6 col-xl-5">
+                                        <div class="chart-border p-1">
+                                            <h6>Age Distribution</h6>
+                                            <canvas id="ageChart"></canvas>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="row mt-3">
+
+                                    <div class="col-4 p-2">
+                                        <div class="chart-border p-1">
+                                            <h6>Assistance</h6>
+                                            <canvas id="assistanceChart"></canvas>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-4 p-2">
+                                        <div class="chart-border p-1">
+                                            <h6>Civil Status</h6>
+                                            <canvas id="civilChart"></canvas>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-4 p-2">
+                                        <div class="chart-border p-1">
+                                            <h6>Referral</h6>
+                                            <canvas id="referralChart"></canvas>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div><!-- end tab pane -->
+
+                <!-- ENTRIES -->
+                <div class="tab-pane" id="entries" role="tabpanel">
+                    <div class="card border-0">
+                        <div class="card-header align-items-center border-0 bg-white">
+
+                            <div class="filters-cont ">
+                                <div class="row my-2">
+                                    <div class="col pe-5">
+                                        <input class="form-control" type="text" id="searchInput"
+                                            placeholder="Search...">
+                                    </div>
+                                </div>
+                                <div class="row align-items-center ms-5">
+                                    <div class="col">
+                                        <select id="filterSex" class="form-control">
+                                            <option value="">All Sex</option>
+                                            <option>Male</option>
+                                            <option>Female</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="col">
+                                        <select id="filterCivilStatus" class="form-control">
+                                            <option value="">All Status</option>
+                                            <option>Single</option>
+                                            <option>Married</option>
+                                            <option>Separated</option>
+                                            <option>Divorced</option>
+                                            <option>Annulled</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="col">
+                                        <div class="d-flex gap-2">
+                                            <input class="form-control" type="number" id="ageMin" placeholder="Min Age">
+                                            <input class="form-control" type="number" id="ageMax" placeholder="Max Age">
+                                        </div>
+                                    </div>
+
+                                    <div class="col">
+                                        <select id="filterAssistance" class="form-control">
+                                            <option value="">All Assistance</option>
+                                            <option>Medical</option>
+                                            <option>Burial</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="col">
+                                        <select id="filterReferral" class="form-control">
+                                            <option value="">All Referral</option>
+                                            <option>AICS</option>
+                                            <option>DSWD</option>
+                                            <option>PSWDO</option>
+                                            <option>LGU-Burial</option>
+                                            <option>Other Agencies</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+
+
+
+
+
+
+
+
+                            </div>
+                        </div>
+                        <div class="card-body border-0">
+                            <div class="table-cont">
+
+                                <table class="table" id="entries_table">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col" id="sortControlNo" style="cursor:pointer;">Control#</th>
+                                            <th scope="col" id="sortDateCreated" style="cursor:pointer;">Date Created</th>
+                                            <th scope="col">Name</th>
+                                            <th scope="col">Sex</th>
+                                            <th scope="col">Age</th>
+                                            <th scope="col">Civil Status</th>
+                                            <th scope="col">Assistance</th>
+                                            <th scope="col">Referral</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="entries_body">
+                                        <tr>
+                                        </tr>
+                                    </tbody>
+                                </table>
+
+                                <div id="entriesPagination"
+                                    class="d-flex justify-content-between align-items-center mt-2">
+                                    <small class="text-muted" id="entriesPaginationInfo"></small>
+                                    <nav aria-label="Entries pagination">
+                                        <ul class="pagination pagination-sm mb-0" id="entriesPaginationPages"></ul>
+                                    </nav>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FILES-->
+                <div class="tab-pane" id="files" role="tabpanel">
+
+                    <div class="card border-0">
+                        <div class="card-header justify-content-between d-flex align-items-center pb-0 border-0">
+                            <div class="w-50 d-flex justify-content-start">
+                                <button class="btn btn-sm btn-primary me-2" id="addFileBtn">
+                                    Add Files
+                                </button>
+                                <!-- Add a button to change root folder -->
+                                <button id="setRootFolderBtn" class="btn btn-sm btn-primary">
+                                    Change Root Folder
+                                </button>
+                            </div>
+
+                            <!-- Display current folder path -->
+                            <div class="d-flex justify-content-end align-items-center">
+                                <small class="text-muted">
+                                    <i>Location: </i><code id="currentRootFolder"></code>
+                                </small>
+                            </div>
+                        </div><!-- end card header -->
+
+                        <div class="card-body files_card border-0">
+
+                            <div class="row">
+
+                                <!-- Nav pills-->
+                                <div class="col-md-2 d-flex flex-column justify-content-between h-100">
+                                    <div class="nav flex-column nav-pills" id="v-pills-tab" role="tablist"
+                                        aria-orientation="vertical">
+                                        <a class="nav-link mb-2 active" id="uneditedFiles" data-bs-toggle="pill"
+                                            href="#v-pills-unedited" role="tab" aria-controls="v-pills-unedited"
+                                            aria-selected="true">Unedited Files</a>
+                                    </div>
+                                </div>
+
+
+                                <div class="col-md-10">
+                                    <div class="tab-content text-muted mt-4 mt-md-0" id="v-pills-tabContent">
+
+                                        <div class="tab-pane fade show active" id="v-pills-unedited" role="tabpanel"
+                                            aria-labelledby="uneditedFiles">
+
+                                            <div class="div">
+
+                                                <div class="table-responsive table-container">
+                                                    <table class="table table-primary tab1" id="uneditedFilesTable">
+                                                        <thead>
+                                                            <tr>
+                                                                <th scope="col">Name</th>
+                                                                <th scope="col">Status</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody id="uneditedFilesTable_body">
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                        <div class="tab-pane fade show tab1" id="v-pills-year1" role="tabpanel"
+                                            aria-labelledby="year1">
+
+                                            <div class="div">
+
+                                                <div class="table-responsive table-container">
+                                                    <table class="tables" id="filesTable">
+                                                        <thead>
+                                                            <tr> <!-- Placeholder table-->
+                                                                <th scope="col">Name</th>
+                                                                <th scope="col">Sex</th>
+                                                                <th scope="col">Age</th>
+                                                                <th scope="col">Status</th>
+                                                                <th scope="col">Assistance</th>
+                                                                <th scope="col">Referral</th>
+                                                                <th scope="col">Action</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody id="filesTable_body">
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div><!-- end col -->
+                            </div><!-- end row -->
+                        </div><!-- end card body -->
+                    </div><!-- end card -->
+                </div><!-- end tab pane -->
+
+            </div><!-- end tab content -->
+        </div><!-- end card body -->
+    </div><!-- end card -->
+
+    <div id="rowMenu" class="card shadow position-absolute d-none p-2" style="z-index: 999;">
+        <button id="editBtn" class="btn btn-sm btn-light w-100 text-start">Edit</button>
+        <button id="openFileBtn" class="btn btn-sm btn-light w-100 text-start">Open File Location</button>
+        <button id="deleteBtn" class="btn btn-sm w-100 text-start text-danger">Delete</button>
+    </div>
+
+
+
+
+
+
+
+    <!-- JAVASCRIPT -->
+    <script type="module" src="/src/renderer.js"></script>
+
+
+
+</body>
+
+</html>

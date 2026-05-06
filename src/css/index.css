@@ -1,0 +1,62 @@
+@import "../../node_modules/bootstrap/dist/css/bootstrap.min.css";
+
+.summary-border {
+    border: 1px solid rgba(255, 0, 0, 0.3);
+    background-color: rgb(217, 255, 255);
+    border-radius: 10px;
+}
+
+.chart-border {
+    border: 1px solid rgba(0, 0, 255, 0.23);
+    border-radius: 10px;
+}
+
+a {
+    text-decoration: none;
+}
+
+a .arrow {
+    color: darkred;
+}
+
+.arrow {
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+.arrow.rotate {
+    transform: rotate(180deg);
+}
+
+#entries_table td {
+    white-space: normal;
+    word-break: break-word;
+}
+
+
+#entries_table {
+    table-layout: fixed;
+    width: 100%;
+}
+
+/* #entries_table th:nth-child(1),
+#entries_table td:nth-child(1) {
+    width: 85px; 
+} */
+
+/* #entries_table th:nth-child(2),
+#entries_table td:nth-child(2) {
+    width: 140px;
+} */
+
+#rowMenu {
+    width: 160px;
+}
+#rowMenu button:hover {
+    background: #f0f0f0;
+}
+
+.collapse-toggle {
+    border: none;
+    background-color: transparent;
+}
